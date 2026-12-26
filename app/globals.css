@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --page:232 239 247; --panel:255 255 255; --soft:240 244 250; --ink:19 33 60; --muted:86 100 128; --line:214 223 236;
+  --sun:247 168 27; --safe:13 140 122; --alarm:214 50 62; --sky:37 110 214;
+  --wall-a:#dbe6f5; --wall-b:#c9d8ee; --floor:#e9d3b0; --floor-edge:#cbb08a; --wood:#c98a4b; --wood-side:#9c6532; --leg:#6b7a95; --window:#9fd3ff;
+  color-scheme:light;
+}
+:root.dark{
+  --page:9 21 36; --panel:18 35 56; --soft:27 48 74; --ink:233 241 252; --muted:150 170 198; --line:45 68 98;
+  --sun:255 194 71; --safe:61 214 188; --alarm:255 99 105; --sky:107 174 255;
+  --wall-a:#1d3150; --wall-b:#172842; --floor:#3a3f55; --floor-edge:#272c3f; --wood:#9a6a40; --wood-side:#6d4727; --leg:#8494b3; --window:#0b1c46;
+  color-scheme:dark;
+}
+body{ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); -webkit-tap-highlight-color:transparent; }
+body{ background:rgb(var(--page)); color:rgb(var(--ink)); transition:background-color .4s,color .4s; }
+
+@layer components{
+  .panel{ @apply rounded-[28px] border border-line/70 bg-panel/80 p-5 backdrop-blur-xl; box-shadow:0 24px 50px -32px rgb(10 25 55 / .45); }
+  .field{ @apply w-full rounded-xl border border-line bg-soft/70 px-3 py-2.5 outline-none transition focus:border-sun focus:ring-4 focus:ring-sun/25; }
+  .btn{ @apply rounded-xl px-4 py-2.5 font-semibold transition active:scale-95 disabled:opacity-50; }
+  .btn-main{ @apply btn bg-sun text-[#1c1503] hover:brightness-105; }
+  .btn-soft{ @apply btn bg-soft text-ink hover:bg-line/70; }
+  .title{ @apply font-display text-xl font-bold tracking-tight; }
+}
+:focus-visible{ outline:3px solid rgb(var(--sun)); outline-offset:2px; }
+
+.spin{ animation:spin 1s linear infinite; }
+.radar{ transform-box:fill-box; transform-origin:center; animation:radar 1.8s ease-out infinite; }
+.flame{ transform-box:fill-box; transform-origin:50% 100%; animation:flicker .35s ease-in-out infinite alternate; }
+.smoke{ transform-box:fill-box; transform-origin:center; animation:smoke 3.2s ease-out infinite; }
+.pop{ animation:pop .3s cubic-bezier(.2,1.4,.4,1); }
+.alarm{ animation:alarm 1s ease-in-out infinite; }
+.blink{ animation:blink 1.6s ease-in-out infinite; }
+.strobe{ animation:strobe 1s steps(1) infinite; }
+@keyframes strobe{50%{opacity:.06}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes radar{from{transform:scale(.3);opacity:1}to{transform:scale(2.6);opacity:0}}
+@keyframes flicker{to{transform:scale(1.14,.88)}}
+@keyframes smoke{0%{transform:translateY(0) scale(.5);opacity:0}30%{opacity:.75}100%{transform:translateY(-110px) scale(2);opacity:0}}
+@keyframes pop{from{transform:translateY(10px) scale(.94);opacity:0}}
+@keyframes alarm{50%{box-shadow:0 0 0 8px rgb(var(--alarm) / .25)}}
+@keyframes blink{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* phones: everything a size smaller, but inputs stay 16px so the browser never zooms in on them */
+@media (max-width:640px){
+  html{ font-size:14px; }
+  .panel{ padding:.9rem; border-radius:20px; }
+  input,select{ font-size:16px !important; }
+}
+
+/* backdrop behind the classroom drawing */
+.stage{ background:radial-gradient(90% 80% at 50% 45%, rgb(var(--sky) / .14), transparent 75%), rgb(var(--soft) / .55); }
